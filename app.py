@@ -1,12 +1,9 @@
 import gradio as gr
 import ollama
 
+from config import LANGUAGES, LIMITS, MODEL, PROPERTY_TYPES, REPEAT_PENALTY, TEMPERATURE, TONES
 from prompts import system_prompt, user_prompt
 from text_utils import clean, fix_price
-
-MODEL = "gemma4:e2b-it-qat"
-
-LIMITS = {"full": 300, "whatsapp": 130, "instagram": 130}
 
 
 def ask(task, details, language):
@@ -17,9 +14,9 @@ def ask(task, details, language):
             {"role": "user", "content": user_prompt(task, details)},
         ],
         options={
-            "temperature": 0.6,
+            "temperature": TEMPERATURE,
             "num_predict": LIMITS[task],
-            "repeat_penalty": 1.15,
+            "repeat_penalty": REPEAT_PENALTY,
         },
     )
     return clean(response["message"]["content"])
@@ -222,8 +219,7 @@ with gr.Blocks(title="ListingWriter") as demo:
             gr.Markdown("### 1. Property details", elem_classes=["step-title"])
             with gr.Group(elem_classes=["card"]):
                 prop_type = gr.Dropdown(
-                    ["House", "Flat / Apartment", "Duplex", "Bungalow",
-                     "Land", "Shop / Office", "Hostel / Self-contain"],
+                    PROPERTY_TYPES,
                     value="Flat / Apartment", label="Property type",
                 )
                 location = gr.Textbox(label="Location",
@@ -243,9 +239,9 @@ with gr.Blocks(title="ListingWriter") as demo:
             gr.Markdown("### 2. Style and contact", elem_classes=["step-title"])
             with gr.Group(elem_classes=["card"]):
                 with gr.Row():
-                    tone = gr.Dropdown(["Professional", "Friendly", "Luxury"],
+                    tone = gr.Dropdown(TONES,
                                        value="Professional", label="Tone")
-                    language = gr.Dropdown(["English", "Nigerian Pidgin"],
+                    language = gr.Dropdown(LANGUAGES,
                                            value="English", label="Language")
                 with gr.Row():
                     agent_name = gr.Textbox(label="Agent name (optional)")
