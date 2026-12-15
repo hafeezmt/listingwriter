@@ -1,34 +1,7 @@
 import gradio as gr
 
 from config import LANGUAGES, PROPERTY_TYPES, TONES
-from listing import ListingInputError, build_details
-from llm import ask
-
-
-def generate(prop_type, location, price, bedrooms, bathrooms,
-             features, tone, language, agent_name, phone):
-    try:
-        details = build_details(prop_type, location, price, bedrooms,
-                                bathrooms, features, tone, agent_name, phone)
-    except ListingInputError as e:
-        raise gr.Error(str(e))
-
-    try:
-        yield "Writing your listing...", "Waiting...", "Waiting..."
-        full = ask("full", details, language)
-        yield full, "Writing...", "Waiting..."
-        wa = ask("whatsapp", details, language)
-        yield full, wa, "Writing..."
-        ig = ask("instagram", details, language)
-        yield full, wa, ig
-    except Exception as e:
-        raise gr.Error(
-            f"Could not reach Ollama. Is 'ollama serve' running? Details: {e}"
-        )
-
-
-def clear_all():
-    return "", "", ""
+from handlers import clear_all, generate
 
 
 # ---------- Design ----------
