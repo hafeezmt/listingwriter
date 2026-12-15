@@ -1,6 +1,7 @@
 import gradio as gr
 
 from config import LANGUAGES, PROPERTY_TYPES, TONES
+from examples import EXAMPLES
 from handlers import clear_all, generate
 
 
@@ -131,18 +132,6 @@ footer { display: none !important; }
 
 #footer-note { text-align: center; color: #7A7466; font-size: .88rem; margin: 18px 0 6px 0; }
 """
-
-EXAMPLES = [
-    ["Flat / Apartment", "Pantami, Gombe", "₦1,500,000 per year", 3, 2,
-     "tiled floors, borehole, 24hr light, fenced, ample parking",
-     "Professional", "English", "", ""],
-    ["Duplex", "Maitama, Abuja", "₦120,000,000", 5, 6,
-     "BQ, swimming pool, CCTV, smart home, gated estate",
-     "Luxury", "English", "", ""],
-    ["Land", "Billiri Road, Gombe", "₦3,000,000", 0, 0,
-     "600 sqm, dry land, C of O, close to the road",
-     "Friendly", "Nigerian Pidgin", "", ""],
-]
 
 with gr.Blocks(title="ListingWriter") as demo:
     gr.HTML(
