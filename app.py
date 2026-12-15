@@ -1,49 +1,20 @@
 import gradio as gr
 import ollama
 
+from prompts import system_prompt, user_prompt
 from text_utils import clean, fix_price
 
 MODEL = "gemma4:e2b-it-qat"
-
-BASE_RULES = (
-    "You are ListingWriter, a Nigerian real estate copywriter. "
-    "Use ONLY the details given. Never invent features, amenities, "
-    "estate names or prices. Keep the naira sign (₦) exactly as given. "
-    "Output only the requested text, nothing else."
-)
-
-TASKS = {
-    "full": (
-        "Write a property listing of about 120 words. Format: a catchy headline "
-        "on the first line, then a short description paragraph, then 4 to 6 "
-        "bullet points using only the given details, then one closing line "
-        "with the contact. No hashtags. No emojis."
-    ),
-    "whatsapp": (
-        "Write ONE short WhatsApp broadcast message under 60 words. Include the "
-        "property type, location, price, key features and the contact. "
-        "Use 2 or 3 emojis. No hashtags."
-    ),
-    "instagram": (
-        "Write ONE Instagram caption under 50 words with 3 or 4 emojis and a "
-        "call to action. End with 8 relevant hashtags on one line. "
-        "Do not write placeholders like [Link]."
-    ),
-}
 
 LIMITS = {"full": 300, "whatsapp": 130, "instagram": 130}
 
 
 def ask(task, details, language):
-    lang_note = ""
-    if language == "Nigerian Pidgin":
-        lang_note = " Write in simple Nigerian Pidgin English."
     response = ollama.chat(
         model=MODEL,
         messages=[
-            {"role": "system", "content": BASE_RULES + lang_note},
-            {"role": "user",
-             "content": TASKS[task] + "\n\nProperty details:\n" + details},
+            {"role": "system", "content": system_prompt(language)},
+            {"role": "user", "content": user_prompt(task, details)},
         ],
         options={
             "temperature": 0.6,
