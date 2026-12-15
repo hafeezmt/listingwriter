@@ -1,26 +1,17 @@
 import gradio as gr
 
 from config import LANGUAGES, PROPERTY_TYPES, TONES
+from listing import ListingInputError, build_details
 from llm import ask
-from text_utils import fix_price
 
 
 def generate(prop_type, location, price, bedrooms, bathrooms,
              features, tone, language, agent_name, phone):
-    if not location or not price:
-        raise gr.Error("Please fill in at least the location and the price.")
-
-    contact = " - ".join([x for x in [agent_name, phone] if x]) or "Not provided"
-    details = (
-        f"Property type: {prop_type}\n"
-        f"Location: {location}\n"
-        f"Price: {fix_price(price)}\n"
-        f"Bedrooms: {int(bedrooms or 0)}\n"
-        f"Bathrooms: {int(bathrooms or 0)}\n"
-        f"Features: {features or 'Not given'}\n"
-        f"Tone: {tone}\n"
-        f"Contact: {contact}\n"
-    )
+    try:
+        details = build_details(prop_type, location, price, bedrooms,
+                                bathrooms, features, tone, agent_name, phone)
+    except ListingInputError as e:
+        raise gr.Error(str(e))
 
     try:
         yield "Writing your listing...", "Waiting...", "Waiting..."
