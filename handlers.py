@@ -3,7 +3,7 @@
 import gradio as gr
 
 from listing import ListingInputError, build_details
-from llm import ask
+from llm import OllamaUnavailable, ask
 
 
 def generate(prop_type, location, price, bedrooms, bathrooms,
@@ -22,7 +22,7 @@ def generate(prop_type, location, price, bedrooms, bathrooms,
         yield full, wa, "Writing..."
         ig = ask("instagram", details, language)
         yield full, wa, ig
-    except Exception as e:
+    except OllamaUnavailable as e:
         raise gr.Error(
             f"Could not reach Ollama. Is 'ollama serve' running? Details: {e}"
         )
