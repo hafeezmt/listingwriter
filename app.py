@@ -1,25 +1,8 @@
 import gradio as gr
-import ollama
 
-from config import LANGUAGES, LIMITS, MODEL, PROPERTY_TYPES, REPEAT_PENALTY, TEMPERATURE, TONES
-from prompts import system_prompt, user_prompt
-from text_utils import clean, fix_price
-
-
-def ask(task, details, language):
-    response = ollama.chat(
-        model=MODEL,
-        messages=[
-            {"role": "system", "content": system_prompt(language)},
-            {"role": "user", "content": user_prompt(task, details)},
-        ],
-        options={
-            "temperature": TEMPERATURE,
-            "num_predict": LIMITS[task],
-            "repeat_penalty": REPEAT_PENALTY,
-        },
-    )
-    return clean(response["message"]["content"])
+from config import LANGUAGES, PROPERTY_TYPES, TONES
+from llm import ask
+from text_utils import fix_price
 
 
 def generate(prop_type, location, price, bedrooms, bathrooms,

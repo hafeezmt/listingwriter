@@ -1,0 +1,25 @@
+"""Thin wrapper around the Ollama chat API."""
+
+import ollama
+
+from config import LIMITS, MODEL, REPEAT_PENALTY, TEMPERATURE
+from prompts import system_prompt, user_prompt
+from text_utils import clean
+
+
+def ask(task, details, language, client=None):
+    """Ask the model for one post type and return the cleaned text."""
+    client = client or ollama
+    response = client.chat(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": system_prompt(language)},
+            {"role": "user", "content": user_prompt(task, details)},
+        ],
+        options={
+            "temperature": TEMPERATURE,
+            "num_predict": LIMITS[task],
+            "repeat_penalty": REPEAT_PENALTY,
+        },
+    )
+    return clean(response["message"]["content"])
