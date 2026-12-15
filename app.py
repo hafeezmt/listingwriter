@@ -1,6 +1,8 @@
 import gradio as gr
 import ollama
 
+from text_utils import clean, fix_price
+
 MODEL = "gemma4:e2b-it-qat"
 
 BASE_RULES = (
@@ -30,17 +32,6 @@ TASKS = {
 }
 
 LIMITS = {"full": 300, "whatsapp": 130, "instagram": 130}
-
-
-def fix_price(price):
-    price = price.strip()
-    if price and price[0].isdigit():
-        price = "₦" + price
-    return price
-
-
-def clean(text):
-    return text.replace("«", "").replace("```", "").strip()
 
 
 def ask(task, details, language):
