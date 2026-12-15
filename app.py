@@ -16,7 +16,7 @@ with gr.Blocks(title="ListingWriter") as demo:
           <div class="chips">
             <span class="gold">Runs on your computer</span>
             <span>Open-source AI</span>
-            <span>English + Pidgin</span>
+            <span>English, Pidgin + Hausa</span>
             <span>No data leaves your device</span>
           </div>
         </div>

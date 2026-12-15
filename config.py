@@ -30,4 +30,4 @@ PROPERTY_TYPES = [
     "Hostel / Self-contain",
 ]
 TONES = ["Professional", "Friendly", "Luxury"]
-LANGUAGES = ["English", "Nigerian Pidgin"]
+LANGUAGES = ["English", "Nigerian Pidgin", "Hausa"]
