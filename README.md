@@ -35,6 +35,46 @@ Built for the Hacktoberfest Open-Source AI Challenge (Side Hustle theme).
 
 A computer with 8 GB RAM is enough for gemma4:e2b-it-qat. For better writing, change `MODEL` in `app.py` to `gemma3:4b` if your computer has more memory.
 
+## Configuration
+
+Settings live in `config.py` and can be overridden with environment variables:
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `LISTINGWRITER_MODEL` | `gemma4:e2b-it-qat` | Ollama model to use |
+| `LISTINGWRITER_TEMPERATURE` | `0.6` | Sampling temperature |
+| `LISTINGWRITER_REPEAT_PENALTY` | `1.15` | Penalty for repeated text |
+
+For example:
+
+    LISTINGWRITER_MODEL=gemma3:4b python app.py
+
+## Project layout
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | Gradio page layout and entrypoint |
+| `handlers.py` | Button and form event handlers |
+| `listing.py` | Form validation and listing generation logic |
+| `llm.py` | Ollama chat wrapper |
+| `prompts.py` | System and task prompts |
+| `config.py` | Runtime settings and dropdown options |
+| `examples.py` | Prefilled example rows |
+| `theme.py` | Gradio theme and custom CSS |
+| `text_utils.py` | Price and text cleanup helpers |
+| `tests/` | Unit tests (standard library `unittest`) |
+
+## Development
+
+Install the app dependencies, then run the tests:
+
+    make install
+    make test
+
+`make run` starts the app and `make lint` byte-compiles every module. The unit
+tests use only the standard library, so they also run with plain
+`python3 -m unittest discover -s tests`.
+
 ## Pricing idea
 
 - Free: 5 listings per month
