@@ -14,6 +14,18 @@ class SystemPromptTest(unittest.TestCase):
     def test_hausa_note_is_added(self):
         self.assertIn("Hausa", system_prompt("Hausa"))
 
+    def test_friendly_tone_note(self):
+        self.assertIn("friendly", system_prompt("English", "Friendly").lower())
+
+    def test_luxury_tone_note(self):
+        self.assertIn("premium", system_prompt("English", "Luxury").lower())
+
+    def test_professional_tone_adds_nothing(self):
+        self.assertEqual(system_prompt("English", "Professional"), BASE_RULES)
+
+    def test_unknown_tone_falls_back(self):
+        self.assertEqual(system_prompt("English", "Angry"), BASE_RULES)
+
     def test_unknown_language_falls_back(self):
         self.assertEqual(system_prompt("Klingon"), BASE_RULES)
 
