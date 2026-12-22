@@ -16,11 +16,11 @@ def generate(prop_type, location, price, bedrooms, bathrooms,
 
     try:
         yield "Writing your listing...", "Waiting...", "Waiting..."
-        full = ask("full", details, language)
+        full = ask("full", details, language, tone)
         yield full, "Writing...", "Waiting..."
-        wa = ask("whatsapp", details, language)
+        wa = ask("whatsapp", details, language, tone)
         yield full, wa, "Writing..."
-        ig = ask("instagram", details, language)
+        ig = ask("instagram", details, language, tone)
         yield full, wa, ig
     except OllamaUnavailable as e:
         raise gr.Error(

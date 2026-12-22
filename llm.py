@@ -11,14 +11,14 @@ class OllamaUnavailable(RuntimeError):
     """Raised when Ollama cannot be reached or returns an unusable reply."""
 
 
-def ask(task, details, language, client=None):
+def ask(task, details, language, tone="Professional", client=None):
     """Ask the model for one post type and return the cleaned text."""
     client = client or ollama
     try:
         response = client.chat(
             model=MODEL,
             messages=[
-                {"role": "system", "content": system_prompt(language)},
+                {"role": "system", "content": system_prompt(language, tone)},
                 {"role": "user", "content": user_prompt(task, details)},
             ],
             options={
