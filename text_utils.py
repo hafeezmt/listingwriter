@@ -1,5 +1,7 @@
 """Small text helpers shared by the app and the tests."""
 
+import re
+
 NAIRA = "₦"
 
 
@@ -14,3 +16,9 @@ def fix_price(price):
 def clean(text):
     """Remove model artifacts (guillemets and code fences) from generated text."""
     return (text or "").replace("«", "").replace("```", "").strip()
+
+
+def slugify(text):
+    """Turn a title into a lowercase, hyphenated slug."""
+    slug = re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
+    return slug or "listing"
