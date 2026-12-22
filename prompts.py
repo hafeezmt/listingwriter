@@ -26,6 +26,11 @@ TASKS = {
     ),
 }
 
+TONE_NOTES = {
+    "Friendly": " Use a warm, friendly voice.",
+    "Luxury": " Use an elegant, premium voice.",
+}
+
 LANGUAGE_NOTES = {
     "Nigerian Pidgin": " Write in simple Nigerian Pidgin English.",
     "Hausa": " Write in simple Hausa.",
@@ -34,9 +39,13 @@ LANGUAGE_NOTES = {
 }
 
 
-def system_prompt(language):
-    """Return the system message for a language choice."""
-    return BASE_RULES + LANGUAGE_NOTES.get(language, "")
+def system_prompt(language, tone="Professional"):
+    """Return the system message for a language and tone choice."""
+    return (
+        BASE_RULES
+        + LANGUAGE_NOTES.get(language, "")
+        + TONE_NOTES.get(tone, "")
+    )
 
 
 def user_prompt(task, details):
