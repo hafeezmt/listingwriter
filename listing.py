@@ -1,6 +1,6 @@
 """Core listing logic, kept separate from the Gradio UI."""
 
-from text_utils import fix_price
+from text_utils import fix_price, format_contact
 
 POST_TYPES = ("full", "whatsapp", "instagram")
 
@@ -35,9 +35,7 @@ def build_details(prop_type, location, price, bedrooms, bathrooms,
 
     bedrooms = _whole_number(bedrooms, "Bedrooms")
     bathrooms = _whole_number(bathrooms, "Bathrooms")
-    contact = " - ".join(
-        part for part in (_text(agent_name), _text(phone)) if part
-    ) or "Not provided"
+    contact = format_contact(agent_name, phone)
 
     return (
         f"Property type: {_text(prop_type) or 'House'}\n"
