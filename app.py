@@ -33,10 +33,16 @@ def build_demo():
                         PROPERTY_TYPES,
                         value="Flat / Apartment", label="Property type",
                     )
-                    location = gr.Textbox(label="Location",
-                                          placeholder="e.g. Pantami, Gombe")
-                    price = gr.Textbox(label="Price",
-                                       placeholder="e.g. ₦1,500,000 per year")
+                    location = gr.Textbox(
+                        label="Location",
+                        placeholder="e.g. Pantami, Gombe",
+                        info="Town and area of the property",
+                    )
+                    price = gr.Textbox(
+                        label="Price",
+                        placeholder="e.g. ₦1,500,000 per year",
+                        info="Naira amount, or shorthand like 1.5m",
+                    )
                     with gr.Row():
                         bedrooms = gr.Number(label="Bedrooms", value=3, precision=0)
                         bathrooms = gr.Number(label="Bathrooms", value=2, precision=0)
@@ -45,6 +51,7 @@ def build_demo():
                         lines=3,
                         placeholder="e.g. tiled floors, borehole, 24hr light, "
                                     "fenced, ample parking, close to the road",
+                        info="Comma separated; the model will not invent more",
                     )
 
                 gr.Markdown("### 2. Style and contact", elem_classes=["step-title"])
@@ -55,8 +62,14 @@ def build_demo():
                         language = gr.Dropdown(LANGUAGES,
                                                value="English", label="Language")
                     with gr.Row():
-                        agent_name = gr.Textbox(label="Agent name (optional)")
-                        phone = gr.Textbox(label="Phone / WhatsApp (optional)")
+                        agent_name = gr.Textbox(
+                            label="Agent name (optional)",
+                            info="Shown in each post",
+                        )
+                        phone = gr.Textbox(
+                            label="Phone / WhatsApp (optional)",
+                            info="Added after the agent name",
+                        )
 
                 btn = gr.Button("✨ Generate listing", variant="primary",
                                 elem_id="go-btn")
