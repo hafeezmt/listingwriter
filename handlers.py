@@ -1,7 +1,11 @@
 """Gradio event handlers, kept apart from the page layout."""
 
+import os
+import tempfile
+
 import gradio as gr
 
+from export import export_markdown
 from history import load_history, save_entry
 from listing import ListingInputError, build_details
 from llm import OllamaUnavailable, ask
@@ -42,3 +46,11 @@ def recent_history(limit=5):
         when = str(entry.get("created", ""))[:19].replace("T", " ")
         rows.append([when, posts.get("full", "")[:80]])
     return rows
+
+
+def export_posts(full, wa, ig):
+    """Write the current posts to a markdown file and return its path."""
+    path = os.path.join(tempfile.mkdtemp(), "listingwriter-posts.md")
+    return export_markdown(
+        {"full": full, "whatsapp": wa, "instagram": ig}, path
+    )

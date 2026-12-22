@@ -2,7 +2,7 @@ import gradio as gr
 
 from config import LANGUAGES, PROPERTY_TYPES, TONES
 from examples import EXAMPLES
-from handlers import clear_all, generate, recent_history
+from handlers import clear_all, export_posts, generate, recent_history
 from theme import CSS, theme
 
 
@@ -93,6 +93,7 @@ def build_demo():
                         interactive=False, wrap=True,
                     )
                     refresh_btn = gr.Button("Refresh history", size="sm")
+                download_btn = gr.DownloadButton("⬇️ Download posts")
 
         gr.HTML(
             '<div id="footer-note">Built for the Hacktoberfest Open-Source AI '
@@ -106,6 +107,9 @@ def build_demo():
             outputs=[out_full, out_wa, out_ig],
         )
         clear_btn.click(clear_all, outputs=[out_full, out_wa, out_ig])
+        download_btn.click(export_posts,
+                           inputs=[out_full, out_wa, out_ig],
+                           outputs=download_btn)
         refresh_btn.click(recent_history, outputs=history_view)
         demo.load(recent_history, outputs=history_view)
     return demo
