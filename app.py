@@ -1,8 +1,9 @@
 import gradio as gr
 
-from config import LANGUAGES, PROPERTY_TYPES, TONES
+from config import LANGUAGES, MODEL, PROPERTY_TYPES, TONES
 from examples import EXAMPLES
 from handlers import clear_all, export_posts, generate, recent_history
+from llm import OllamaUnavailable, check_model
 from theme import CSS, theme
 
 
@@ -115,5 +116,15 @@ def build_demo():
     return demo
 
 
-if __name__ == "__main__":
+def main():
+    try:
+        if not check_model():
+            print(f"warning: {MODEL} is not available; run: ollama pull {MODEL}")
+    except OllamaUnavailable as e:
+        print(f"warning: could not reach Ollama ({e}); is 'ollama serve' running?")
+
     build_demo().launch(theme=theme, css=CSS)
+
+
+if __name__ == "__main__":
+    main()
