@@ -16,5 +16,9 @@ lint:
 format:
 	python3 -m ruff format .
 
+coverage:
+	python3 -m coverage run -m unittest discover -s tests
+	python3 -m coverage report -m
+
 clean:
 	rm -rf __pycache__ tests/__pycache__ .gradio
