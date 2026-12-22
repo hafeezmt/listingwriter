@@ -65,6 +65,17 @@ For example:
 | `text_utils.py` | Price and text cleanup helpers |
 | `tests/` | Unit tests (standard library `unittest`) |
 
+## Command line
+
+Generate posts without opening the browser:
+
+    python cli.py --location "Pantami, Gombe" --price 1.5m \
+        --type "Flat / Apartment" --bedrooms 3 --bathrooms 2 \
+        --features "borehole, 24hr light" --language Hausa --tone Friendly
+
+Use `--task full`, `--task whatsapp` or `--task instagram` for a single post.
+Without `--task`, all three are written.
+
 ## History and export
 
 Each generated set of posts is saved to `~/.listingwriter/history.json`
