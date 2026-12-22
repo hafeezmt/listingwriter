@@ -129,4 +129,12 @@ footer { display: none !important; }
 #examples-wrap th { background: #F1EBDD !important; color: #0B5D3B !important; }
 
 #footer-note { text-align: center; color: #7A7466; font-size: .88rem; margin: 18px 0 6px 0; }
+
+@media (max-width: 720px) {
+  .gradio-container { padding: 0 8px !important; }
+  #hero { padding: 24px 20px; border-radius: 16px; }
+  #hero h1 { font-size: 1.8rem; }
+  #hero p { font-size: .98rem; }
+  #go-btn { font-size: 1rem !important; padding: 12px 14px !important; }
+}
 """
