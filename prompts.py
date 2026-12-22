@@ -29,6 +29,8 @@ TASKS = {
 LANGUAGE_NOTES = {
     "Nigerian Pidgin": " Write in simple Nigerian Pidgin English.",
     "Hausa": " Write in simple Hausa.",
+    "Yoruba": " Write in simple Yoruba.",
+    "Igbo": " Write in simple Igbo.",
 }
 
 
