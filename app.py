@@ -1,7 +1,7 @@
 import gradio as gr
 
 from config import LANGUAGES, MODEL, PROPERTY_TYPES, TONES
-from examples import EXAMPLES
+from examples import EXAMPLES, EXAMPLE_LABELS
 from handlers import clear_all, export_posts, generate, recent_history
 from llm import OllamaUnavailable, check_model
 from theme import CSS, theme
@@ -64,15 +64,14 @@ def build_demo():
 
                 with gr.Column(elem_id="examples-wrap"):
                     gr.Markdown("**Try an example (click to fill the form)**")
-                    with gr.Row():
-                        ex1 = gr.Button("🏢 Flat in Gombe", size="sm")
-                        ex2 = gr.Button("🏰 Duplex in Abuja", size="sm")
-                        ex3 = gr.Button("🌍 Land (Pidgin)", size="sm")
                     _form = [prop_type, location, price, bedrooms, bathrooms,
                              features, tone, language, agent_name, phone]
-                    ex1.click(lambda: EXAMPLES[0], outputs=_form)
-                    ex2.click(lambda: EXAMPLES[1], outputs=_form)
-                    ex3.click(lambda: EXAMPLES[2], outputs=_form)
+                    with gr.Row():
+                        for label, row in zip(EXAMPLE_LABELS, EXAMPLES):
+                            example_btn = gr.Button(label, size="sm")
+                            example_btn.click(
+                                lambda values=row: values, outputs=_form
+                            )
 
             with gr.Column(scale=6):
                 gr.Markdown("### 3. Your posts", elem_classes=["step-title"])

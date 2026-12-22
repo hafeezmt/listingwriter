@@ -5,6 +5,12 @@ property type, location, price, bedrooms, bathrooms, features, tone,
 language, agent name, phone.
 """
 
+EXAMPLE_LABELS = [
+    "🏢 Flat in Gombe",
+    "🏰 Duplex in Abuja",
+    "🌍 Land (Pidgin)",
+]
+
 EXAMPLES = [
     ["Flat / Apartment", "Pantami, Gombe", "₦1,500,000 per year", 3, 2,
      "tiled floors, borehole, 24hr light, fenced, ample parking",
