@@ -1,6 +1,6 @@
 import unittest
 
-from text_utils import clean, fix_price, format_contact, slugify, truncate
+from text_utils import clean, expand_price, fix_price, format_contact, slugify, truncate
 
 
 class FixPriceTest(unittest.TestCase):
@@ -21,8 +21,37 @@ class FixPriceTest(unittest.TestCase):
         self.assertEqual(fix_price("   "), "")
         self.assertEqual(fix_price(None), "")
 
+    def test_expands_shorthand(self):
+        self.assertEqual(fix_price("1.5m"), "₦1,500,000")
+
+    def test_expands_shorthand_with_suffix(self):
+        self.assertEqual(fix_price("₦1.5m per year"), "₦1,500,000 per year")
+
     def test_text_without_leading_digit_is_untouched(self):
         self.assertEqual(fix_price("Negotiable"), "Negotiable")
+
+
+class ExpandPriceTest(unittest.TestCase):
+    def test_millions(self):
+        self.assertEqual(expand_price("1.5m"), "1,500,000")
+
+    def test_thousands(self):
+        self.assertEqual(expand_price("850k"), "850,000")
+
+    def test_billions(self):
+        self.assertEqual(expand_price("2bn"), "2,000,000,000")
+
+    def test_word_units(self):
+        self.assertEqual(expand_price("1.5 million"), "1,500,000")
+
+    def test_keeps_prefix_and_suffix(self):
+        self.assertEqual(expand_price("₦1.5m per year"), "₦1,500,000 per year")
+
+    def test_plain_amount_unchanged(self):
+        self.assertEqual(expand_price("1,500,000"), "1,500,000")
+
+    def test_none(self):
+        self.assertEqual(expand_price(None), "")
 
 
 class CleanTest(unittest.TestCase):
