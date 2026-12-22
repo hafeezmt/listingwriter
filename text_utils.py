@@ -22,3 +22,13 @@ def slugify(text):
     """Turn a title into a lowercase, hyphenated slug."""
     slug = re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
     return slug or "listing"
+
+
+def truncate(text, limit):
+    """Shorten text to at most ``limit`` characters, adding an ellipsis."""
+    text = (text or "").strip()
+    if limit <= 0:
+        return ""
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "…"
