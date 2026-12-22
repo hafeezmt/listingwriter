@@ -4,10 +4,31 @@ import re
 
 NAIRA = "₦"
 
+_UNIT_VALUES = {
+    "k": 1_000,
+    "m": 1_000_000,
+    "million": 1_000_000,
+    "bn": 1_000_000_000,
+    "billion": 1_000_000_000,
+}
+_PRICE_UNIT = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*(bn|million|billion|k|m)\b", re.IGNORECASE
+)
+
+
+def expand_price(price):
+    """Expand shorthand amounts such as ``1.5m`` into ``1,500,000``."""
+    def replace(match):
+        number = float(match.group(1).replace(",", ""))
+        value = number * _UNIT_VALUES[match.group(2).lower()]
+        return f"{value:,.0f}"
+
+    return _PRICE_UNIT.sub(replace, str(price or ""))
+
 
 def fix_price(price):
-    """Prefix a bare number with the naira sign, leaving the rest untouched."""
-    price = (price or "").strip()
+    """Expand shorthand and prefix a bare number with the naira sign."""
+    price = expand_price((price or "").strip())
     if price and price[0].isdigit():
         price = NAIRA + price
     return price
