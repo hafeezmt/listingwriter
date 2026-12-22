@@ -6,7 +6,8 @@ AI listing writer for Nigerian real estate agents. Type the property details onc
 - a short WhatsApp broadcast message
 - an Instagram caption with hashtags
 
-Languages: English, Nigerian Pidgin, and Hausa (beta).
+Languages: English, Nigerian Pidgin, Hausa (beta), Yoruba (beta) and
+Igbo (beta).
 
 Built for the Hacktoberfest Open-Source AI Challenge (Side Hustle theme).
 
