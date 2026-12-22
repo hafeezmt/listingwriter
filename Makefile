@@ -1,4 +1,4 @@
-.PHONY: install run test lint clean
+.PHONY: install run test lint format coverage clean
 
 install:
 	python3 -m venv venv
@@ -12,6 +12,9 @@ test:
 
 lint:
 	python3 -m py_compile *.py tests/*.py
+
+format:
+	python3 -m ruff format .
 
 clean:
 	rm -rf __pycache__ tests/__pycache__ .gradio
