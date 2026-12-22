@@ -1,6 +1,6 @@
 import unittest
 
-from text_utils import clean, fix_price
+from text_utils import clean, fix_price, format_contact, slugify, truncate
 
 
 class FixPriceTest(unittest.TestCase):
@@ -37,6 +37,53 @@ class CleanTest(unittest.TestCase):
 
     def test_none(self):
         self.assertEqual(clean(None), "")
+
+
+class SlugifyTest(unittest.TestCase):
+    def test_lowercases_and_hyphenates(self):
+        self.assertEqual(slugify("3 Bedroom Flat, Gombe!"), "3-bedroom-flat-gombe")
+
+    def test_collapses_separators(self):
+        self.assertEqual(slugify("A  --  B"), "a-b")
+
+    def test_empty_falls_back(self):
+        self.assertEqual(slugify(""), "listing")
+        self.assertEqual(slugify(None), "listing")
+
+
+class TruncateTest(unittest.TestCase):
+    def test_short_text_is_unchanged(self):
+        self.assertEqual(truncate("hello", 10), "hello")
+
+    def test_long_text_gets_ellipsis(self):
+        self.assertEqual(truncate("hello world", 8), "hello w…")
+
+    def test_limit_is_respected(self):
+        self.assertEqual(len(truncate("abcdefghij", 5)), 5)
+
+    def test_non_positive_limit(self):
+        self.assertEqual(truncate("hello", 0), "")
+
+    def test_strips_whitespace(self):
+        self.assertEqual(truncate("  hi  ", 5), "hi")
+
+    def test_none(self):
+        self.assertEqual(truncate(None, 5), "")
+
+
+class FormatContactTest(unittest.TestCase):
+    def test_joins_name_and_phone(self):
+        self.assertEqual(format_contact("Ada", "080"), "Ada - 080")
+
+    def test_keeps_one_part(self):
+        self.assertEqual(format_contact("", "080"), "080")
+
+    def test_falls_back(self):
+        self.assertEqual(format_contact("", ""), "Not provided")
+        self.assertEqual(format_contact(None, None), "Not provided")
+
+    def test_strips_parts(self):
+        self.assertEqual(format_contact("  Ada  ", " 080 "), "Ada - 080")
 
 
 if __name__ == "__main__":
