@@ -5,6 +5,7 @@ import tempfile
 
 import gradio as gr
 
+from config import STATUS_WAITING, STATUS_WRITING
 from export import export_markdown
 from history import load_history, save_entry
 from listing import ListingInputError, build_details
@@ -20,11 +21,11 @@ def generate(prop_type, location, price, bedrooms, bathrooms,
         raise gr.Error(str(e))
 
     try:
-        yield "Writing your listing...", "Waiting...", "Waiting..."
+        yield STATUS_WRITING, STATUS_WAITING, STATUS_WAITING
         full = ask("full", details, language, tone)
-        yield full, "Writing...", "Waiting..."
+        yield full, STATUS_WRITING, STATUS_WAITING
         wa = ask("whatsapp", details, language, tone)
-        yield full, wa, "Writing..."
+        yield full, wa, STATUS_WRITING
         ig = ask("instagram", details, language, tone)
         save_entry({"full": full, "whatsapp": wa, "instagram": ig})
         yield full, wa, ig

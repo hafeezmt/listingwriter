@@ -30,4 +30,7 @@ PROPERTY_TYPES = [
     "Hostel / Self-contain",
 ]
 TONES = ["Professional", "Friendly", "Luxury"]
+STATUS_WRITING = "Writing your listing..."
+STATUS_WAITING = "Waiting..."
+
 LANGUAGES = ["English", "Nigerian Pidgin", "Hausa", "Yoruba", "Igbo"]
