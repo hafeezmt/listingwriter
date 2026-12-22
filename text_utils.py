@@ -32,3 +32,13 @@ def truncate(text, limit):
     if len(text) <= limit:
         return text
     return text[: limit - 1].rstrip() + "…"
+
+
+def format_contact(agent_name, phone):
+    """Join an agent name and phone number, or return a placeholder."""
+    parts = [
+        str(part).strip()
+        for part in (agent_name, phone)
+        if part is not None and str(part).strip()
+    ]
+    return " - ".join(parts) or "Not provided"
