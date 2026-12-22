@@ -1,6 +1,7 @@
 import unittest
 
-from prompts import BASE_RULES, TASKS, system_prompt, user_prompt
+from config import LANGUAGES
+from prompts import BASE_RULES, LANGUAGE_NOTES, TASKS, system_prompt, user_prompt
 
 
 class SystemPromptTest(unittest.TestCase):
@@ -15,6 +16,9 @@ class SystemPromptTest(unittest.TestCase):
 
     def test_unknown_language_falls_back(self):
         self.assertEqual(system_prompt("Klingon"), BASE_RULES)
+
+    def test_language_notes_only_reference_known_languages(self):
+        self.assertLessEqual(set(LANGUAGE_NOTES), set(LANGUAGES))
 
 
 class UserPromptTest(unittest.TestCase):
