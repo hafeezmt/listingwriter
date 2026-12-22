@@ -10,6 +10,11 @@ class SettingsTest(unittest.TestCase):
     def test_limits_cover_every_task(self):
         self.assertEqual(set(config.LIMITS), set(TASKS))
 
+    def test_limits_are_positive(self):
+        for task, limit in config.LIMITS.items():
+            with self.subTest(task=task):
+                self.assertGreater(limit, 0)
+
     def test_languages_are_unique(self):
         self.assertEqual(len(config.LANGUAGES), len(set(config.LANGUAGES)))
 
