@@ -1,9 +1,10 @@
 import unittest
 
 try:
-    from llm import OllamaUnavailable, ask
+    from llm import OllamaUnavailable, ask, check_model
 except ImportError:  # the ollama package is an app dependency
     ask = None
+    check_model = None
 
 
 class FakeClient:
@@ -48,3 +49,37 @@ class AskTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(check_model is None, "ollama package not installed")
+class CheckModelTest(unittest.TestCase):
+    def client(self, models):
+        class Client:
+            def list(self):
+                return {"models": [{"name": name} for name in models]}
+        return Client()
+
+    def test_exact_match(self):
+        self.assertTrue(check_model(self.client(["gemma4:e2b-it-qat"]),
+                                    "gemma4:e2b-it-qat"))
+
+    def test_matches_without_tag(self):
+        self.assertTrue(check_model(self.client(["gemma4:latest"]), "gemma4"))
+
+    def test_missing_model(self):
+        self.assertFalse(check_model(self.client(["other:1b"]), "gemma4"))
+
+    def test_connection_error_is_wrapped(self):
+        class Broken:
+            def list(self):
+                raise ConnectionError("refused")
+
+        with self.assertRaises(OllamaUnavailable):
+            check_model(Broken())
+
+    def test_new_style_model_field(self):
+        class Client:
+            def list(self):
+                return {"models": [{"model": "gemma4:e2b-it-qat"}]}
+
+        self.assertTrue(check_model(Client(), "gemma4:e2b-it-qat"))

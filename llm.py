@@ -49,3 +49,20 @@ def ask(task, details, language, tone="Professional", client=None,
     except (KeyError, TypeError) as e:
         raise OllamaUnavailable("Ollama returned an unexpected response.") from e
     return clean(content)
+
+
+def check_model(client=None, model=None):
+    """Return True when the configured model is available in Ollama."""
+    client = client or ollama
+    model = model or MODEL
+    try:
+        listing = client.list()
+    except Exception as e:
+        raise OllamaUnavailable(str(e)) from e
+
+    wanted = model.split(":")[0]
+    for item in listing.get("models", []):
+        name = item.get("model") or item.get("name") or ""
+        if name == model or name.split(":")[0] == wanted:
+            return True
+    return False
