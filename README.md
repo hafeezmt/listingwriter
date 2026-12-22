@@ -76,6 +76,12 @@ Generate posts without opening the browser:
 Use `--task full`, `--task whatsapp` or `--task instagram` for a single post.
 Without `--task`, all three are written.
 
+## Errors and retries
+
+Model calls retry twice with a short backoff before failing. When Ollama is
+not running, the app shows a message telling you to start `ollama serve`.
+At startup it also warns if the configured model has not been pulled.
+
 ## History and export
 
 Each generated set of posts is saved to `~/.listingwriter/history.json`
