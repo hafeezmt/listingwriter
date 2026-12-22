@@ -65,6 +65,12 @@ For example:
 | `text_utils.py` | Price and text cleanup helpers |
 | `tests/` | Unit tests (standard library `unittest`) |
 
+## Using the app
+
+The page has three steps: fill in the property details, choose a tone and
+language, then read the three posts on the right. Example buttons fill the
+form with sample data, and each output box has a copy button.
+
 ## Command line
 
 Generate posts without opening the browser:
