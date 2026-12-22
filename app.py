@@ -2,7 +2,7 @@ import gradio as gr
 
 from config import LANGUAGES, PROPERTY_TYPES, TONES
 from examples import EXAMPLES
-from handlers import clear_all, generate
+from handlers import clear_all, generate, recent_history
 from theme import CSS, theme
 
 
@@ -87,6 +87,12 @@ def build_demo():
                     out_ig = gr.Textbox(label="📸 Instagram caption", lines=5,
                                         buttons=["copy"],
                                         placeholder="Your Instagram caption will appear here...")
+                with gr.Accordion("Recent listings", open=False):
+                    history_view = gr.Dataframe(
+                        headers=["When (UTC)", "Listing"],
+                        interactive=False, wrap=True,
+                    )
+                    refresh_btn = gr.Button("Refresh history", size="sm")
 
         gr.HTML(
             '<div id="footer-note">Built for the Hacktoberfest Open-Source AI '
@@ -100,6 +106,8 @@ def build_demo():
             outputs=[out_full, out_wa, out_ig],
         )
         clear_btn.click(clear_all, outputs=[out_full, out_wa, out_ig])
+        refresh_btn.click(recent_history, outputs=history_view)
+        demo.load(recent_history, outputs=history_view)
     return demo
 
 

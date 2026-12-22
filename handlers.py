@@ -2,6 +2,7 @@
 
 import gradio as gr
 
+from history import load_history, save_entry
 from listing import ListingInputError, build_details
 from llm import OllamaUnavailable, ask
 
@@ -21,6 +22,7 @@ def generate(prop_type, location, price, bedrooms, bathrooms,
         wa = ask("whatsapp", details, language, tone)
         yield full, wa, "Writing..."
         ig = ask("instagram", details, language, tone)
+        save_entry({"full": full, "whatsapp": wa, "instagram": ig})
         yield full, wa, ig
     except OllamaUnavailable as e:
         raise gr.Error(
@@ -30,3 +32,13 @@ def generate(prop_type, location, price, bedrooms, bathrooms,
 
 def clear_all():
     return "", "", ""
+
+
+def recent_history(limit=5):
+    """Return the newest saved listings as rows for the UI table."""
+    rows = []
+    for entry in load_history()[:limit]:
+        posts = entry.get("posts", {})
+        when = str(entry.get("created", ""))[:19].replace("T", " ")
+        rows.append([when, posts.get("full", "")[:80]])
+    return rows
