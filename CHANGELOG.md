@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 - Hausa language option.
 - Unit test suite and GitHub Actions workflow.
 - Makefile with install, run, test and lint targets.
+- Shorthand price expansion (`1.5m` becomes `₦1,500,000`).
+- Local history of generated posts and markdown export.
 
 ### Changed
 - Form input is validated and normalised before it reaches the model.

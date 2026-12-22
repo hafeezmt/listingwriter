@@ -65,6 +65,12 @@ For example:
 | `text_utils.py` | Price and text cleanup helpers |
 | `tests/` | Unit tests (standard library `unittest`) |
 
+## History and export
+
+Each generated set of posts is saved to `~/.listingwriter/history.json`
+(newest 50 entries). The "Recent listings" panel shows the latest entries,
+and the download button saves the current posts as a markdown file.
+
 ## Development
 
 Install the app dependencies, then run the tests:
